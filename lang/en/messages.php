@@ -77,7 +77,7 @@ return [
         'time_work_full' => 'Sat 08.00-14.00 WIB',
         'contact_us_today' => 'Contact us today for a',
         'free_consultation' => 'Free Consultation',
-        'and_hassle' => 'and hassle-free shipping solution.',
+        'and_hassle' => 'and hassle-free shipping solutions.',
         'submit' => 'Submit',
 
 ];

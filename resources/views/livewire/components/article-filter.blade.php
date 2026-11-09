@@ -1,10 +1,14 @@
-<div class="grid grid-cols-5 gap-6">
+<div class="grid grid-cols-1 md:grid-cols-5 md:gap-6">
     <div class="flex flex-col bg-[#bfbfbf] col-span-2 p-6 text-black space-y-6">
         @foreach($months as $month)
             <div>
                 <button 
                     wire:click="changeMonth('{{ $month }}')"
                     class="text-left font-bold transition text-xl w-full text-black mb-3 hover:opacity-80"
+                    x-data="{ shown: false }"
+                    :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
+                    x-intersect:enter.half="shown = true"
+                    x-intersect:leave.half="shown = false"
                 >
                     {{ $month }}
                 </button>
@@ -15,6 +19,10 @@
                             <a 
                                 href="{{ route('insight', ['slug' => $article['slug']]) }}"
                                 wire:navigate.hover
+                                x-data="{ shown: false }"
+                                :class="shown ? 'opacity-100 duration-200 delay-400' : 'opacity-0 duration-200 delay-400'"
+                                x-intersect:enter.half="shown = true"
+                                x-intersect:leave.half="shown = false"
                                 wire:key="article-{{ $article['slug'] }}"
                                 class="block text-left font-bold text-sm transition cursor-pointer leading-snug w-full {{ $selectedArticleSlug === $article['slug'] ? 'text-green-700' : 'text-gray-700 hover:text-black' }}"
                             >

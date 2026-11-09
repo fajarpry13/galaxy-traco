@@ -380,7 +380,7 @@
 
 <section class="relative bg-[#8B0000] py-12 md:pt-20 pb-0 overflow-hidden">
     <div x-data="{shown: false}" x-intersect:enter.threshold.0="shown = true"
-        x-intersect:leave.threshold.20="shown = false"
+        x-intersect:leave.threshold.0="shown = false"
         :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
         class="mx-auto px-4 text-center container">
         <x-section-title border-class="bg-primary">
@@ -699,7 +699,7 @@
                                           </div>
 
                                           {{-- Description --}}
-                                          <p class="mb-8 font-semibold text-lg md:text-xl italic leading-relaxed">
+                                          <p class="mb-8 font-semibold text-base md:text-xl italic leading-relaxed">
                                               "{{ $review->description }}"
                                           </p>
 

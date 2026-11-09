@@ -2,7 +2,11 @@
 
 
 <div class="bg-white p-8 shadow-sm space-y-6">
-    <h1 class="text-2xl font-bold text-green-700 leading-snug">
+    <h1 class="text-2xl font-bold text-green-700 leading-snug"
+        x-data="{ shown: false }"
+        :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
+        x-intersect:enter.half="shown = true"
+        x-intersect:leave.half="shown = false">
         {{ $article['title'][$locale] ?? $article['title']['en'] }}
     </h1>
 
@@ -15,7 +19,11 @@
         <img src="{{ $article['image'] ?? 'https://via.placeholder.com/600x400' }}" alt="Article Image" class="w-full h-auto object-cover">
     </div>
 
-    <div class="text-gray-700 leading-relaxed space-y-4 text-base">
+    <div class="text-gray-700 leading-relaxed space-y-4 text-base"
+        x-data="{ shown: false }"
+        :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
+        x-intersect:enter.threshold.10="shown = true"
+        x-intersect:leave.threshold.10="shown = false">
         <p>
             {!! $article['description'][$locale] ?? $article['description']['en'] !!}
         </p>
