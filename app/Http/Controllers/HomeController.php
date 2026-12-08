@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use App\Contents\SEO;
 
 class HomeController extends Controller
 {
+
     public function index(){
+
+        $seoContent = SEO::getContent(SEO::PAGES['HOME']);
+
         $articles = Article::where('status','active')
-        ->latest()
-        ->get();
+            ->latest()
+            ->get();
 
         if ($articles->isEmpty()) {
            $articles = [
@@ -86,8 +91,8 @@ class HomeController extends Controller
 
     $hero = \App\Models\Home::first();
 
-    return view ('pages.home',compact('articles','hero'));
+    return view ('pages.home',compact('articles','hero','seoContent'));
     }
 
-    
+
 }

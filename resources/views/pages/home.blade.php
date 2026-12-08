@@ -1,19 +1,20 @@
 @extends('layouts.page')
 
-@section('title', 'Galaxy Traco - Trusted Solution to Import Goods Overseas')
+@section('title', $seoContent['title'] ?? 'Galaxy Traco - Trusted Solution to Import Goods Overseas')
+
+@section('description', $seoContent['description'] ?? 'Galaxy Traco - Trusted Solution to Import Goods Overseas')
 
 @section('content')
 
 @include('main.hero')
 
  <!-- ICONS SECTION -->
-<section id="about" class="scrollspy z-30 relative md:-mt-24 md:pb-20 md:py-0 py-12 scroll-mt-44">
+<section id="about" class="z-30 relative md:-mt-24 py-12 md:py-0 md:pb-20 scroll-mt-44 scrollspy">
     <div class="mx-auto px-4 container">
         <div x-data="{shown: false}" x-intersect:enter.half="shown = true" x-intersect:leave.half="shown = false"
             class="flex flex-wrap justify-center gap-10 md:gap-20 md:-translate-y-12">
             <div class="flex flex-col items-center text-center">
-                <div :class="shown ? ' opacity-100' : 'opacity-0'" class="flex flex-col justify-center items-center bg-red-600 shadow-xl rounded-full w-60 md:w-75 h-60 md:h-75 text-white
-            transition-all ease-in-out delay-0 duration-400">
+                <div :class="shown ? ' opacity-100' : 'opacity-0'" class="flex flex-col justify-center items-center bg-red-600 shadow-xl rounded-full w-60 md:w-75 h-60 md:h-75 text-white transition-all duration-400 ease-in-out delay-0">
                     <img src="{{ asset('assets/icons/icon-3-revisi.png') }}"
                         class="mb-2 w-15 md:w-20 h-auto" />
                     <span
@@ -23,8 +24,7 @@
             </div>
 
             <div class="flex flex-col items-center text-center">
-                <div :class="shown ? ' opacity-100' : 'opacity-0'" class="flex flex-col justify-center items-center bg-red-600 shadow-xl rounded-full w-60 md:w-75 h-60 md:h-75 text-white
-            transition-all ease-in-out delay-150 duration-400">
+                <div :class="shown ? ' opacity-100' : 'opacity-0'" class="flex flex-col justify-center items-center bg-red-600 shadow-xl rounded-full w-60 md:w-75 h-60 md:h-75 text-white transition-all duration-400 ease-in-out delay-150">
                     <img src="{{ asset('assets/icons/icon.png') }}"
                         class="mb-2 w-15 md:w-20 h-auto" />
                     <span class="font-bold text-lg md:text-3xl">+3000</span>
@@ -34,8 +34,7 @@
             </div>
 
             <div class="flex flex-col items-center text-center">
-                <div :class="shown ? ' opacity-100' : 'opacity-0'" class="flex flex-col justify-center items-center bg-red-600 shadow-xl rounded-full w-60 md:w-75 h-60 md:h-75 text-white
-            transition-all ease-in-out delay-300 duration-400">
+                <div :class="shown ? ' opacity-100' : 'opacity-0'" class="flex flex-col justify-center items-center bg-red-600 shadow-xl rounded-full w-60 md:w-75 h-60 md:h-75 text-white transition-all duration-400 ease-in-out delay-300">
                     <img src="{{ asset('assets/icons/icon-1-revisi.png') }}"
                         class="mb-2 w-15 md:w-20 h-auto" />
                     <span class="font-bold text-lg md:text-3xl">+250.000</span>
@@ -145,7 +144,7 @@
     </div>
 </section>
 
-<section id="service" class="scrollspy scroll-mt-47 py-12 md:py-0">
+<section id="service" class="py-12 md:py-0 scroll-mt-47 scrollspy">
     <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
         x-intersect:leave.threshold.50="shown = false">
         <x-section-title border-class="bg-red-600">
@@ -294,7 +293,7 @@
 </section>
 
 <section id="why"
-    class="scrollspy scroll-mt-27 relative bg-primary bg-blend-multiply bg-cover bg-center bg-fixed py-12 md:py-20"
+    class="relative bg-blend-multiply bg-primary bg-cover bg-center bg-fixed py-12 md:py-20 scroll-mt-27 scrollspy"
     style="background-image: url('{{ asset('assets/images/bg2.png') }}')">
 
     <div class="z-10 relative mx-auto px-4 text-white text-center container">
@@ -408,7 +407,7 @@
     </div>
 </section>
 
-<section id="workflow" class="scrollspy scroll-mt-27 bg-white py-6 md:py-20">
+<section id="workflow" class="bg-white py-6 md:py-20 scroll-mt-27 scrollspy">
     <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
         x-intersect:leave.threshold.50="shown = false"
         :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
@@ -512,7 +511,7 @@
 
 </section>
 
-<section id="insight" class="scrollspy scroll-mt-27 py-0 md:py-20">
+<section id="insight" class="py-0 md:py-20 scroll-mt-27 scrollspy">
     <div class="mx-auto px-4 py-8 md:py-0 container">
         <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
             x-intersect:leave.threshold.50="shown = false"
@@ -688,10 +687,10 @@
               <div class="splide__track">
                   <ul class="splide__list">
                       @foreach ($reviews as $review)
-                          <li class="splide__slide outline-none!">
+                          <li class="outline-none! splide__slide">
                               <div class="flex flex-col justify-center h-full">
-                                  <div class="flex flex-col justify-center bg-white mx-auto px-4 lg:px-10 py-8 lg:py-14 overflow-hidden rounded-3xl w-full text-gray-800 md:h-110">
-                                      <div class="flex flex-col justify-center items-center space-y-10 ">
+                                  <div class="flex flex-col justify-center bg-white mx-auto px-4 lg:px-10 py-8 lg:py-14 rounded-3xl w-full md:h-110 overflow-hidden text-gray-800">
+                                      <div class="flex flex-col justify-center items-center space-y-10">
 
                                           {{-- Stars --}}
                                          <div class="flex justify-center gap-1">
