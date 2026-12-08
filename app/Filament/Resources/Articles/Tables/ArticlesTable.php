@@ -15,8 +15,15 @@ class ArticlesTable
     {
         return $table
             ->columns([
-                TextColumn::make('title')
-                    ->searchable(),
+                 TextColumn::make('title_en')
+        ->label('Title (EN)')
+        ->getStateUsing(fn ($record) => $record->getTranslation('title', 'en', false)),
+    TextColumn::make('title_id')
+        ->label('Title (ID)')
+        ->getStateUsing(fn ($record) => $record->getTranslation('title', 'id', false)),
+    TextColumn::make('title_zh')
+        ->label('Title (ZH)')
+        ->getStateUsing(fn ($record) => $record->getTranslation('title', 'zh', false)),
                 TextColumn::make('description')
                     ->searchable(),
                 ImageColumn::make('image'),

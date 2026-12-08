@@ -15,8 +15,7 @@ class ArticleForm
     {
         return $schema
             ->components([
-                TextInput::make('title')
-                    ->required(),
+                TextInput::make('title'),
                 RichEditor::make('description')
                     ->toolbarButtons([
                                         'bold',
@@ -28,8 +27,7 @@ class ArticleForm
                                         'bulletList',
                                         'orderedList',
                                         'blockquote',
-                                        ])
-                    ->required(),
+                                        ]),
                 FileUpload::make('image')
                     ->image(),
                 Select::make('status')
