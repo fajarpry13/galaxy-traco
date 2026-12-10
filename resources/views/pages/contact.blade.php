@@ -21,22 +21,21 @@
           {{__('messages.our_office')}}
         </div>
         <div class="flex flex-row py-4">
-            @svg('heroicon-o-map-pin','size-8')
+            @svg('heroicon-o-map-pin','size-8 shrink-0')
             <div class="pl-4">
-              {{__('messages.address')}} <br>
-                {{ __('messages.address_full') }}
+              {{__('messages.address')}}
             </div>
         </div>
         <div class="flex flex-row py-4">
             @svg('heroicon-o-phone','size-8')
             <div class="pl-4">
-              (+62) 2154315605
+              (+62) 212-168-6688
             </div>
         </div>
         <div class="flex flex-row py-4">
             @svg('heroicon-o-envelope','size-8')
             <div class="pl-4">
-              marketing@mtdpint.com
+              office@galaxytraco.com
             </div>
         </div>
         <div class="flex flex-row py-4">
@@ -108,25 +107,25 @@
     <div class="flex flex-col items-center">
         @svg('heroicon-s-phone','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 2154315605
+          (+62) <br> 212-168-6688
         </p>
     </div>
     <div class="flex flex-col items-center">
         @svg('gmdi-whatsapp','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 2154315605
+          (+62) <br> 857-1757-7543
         </p>
     </div>
     <div class="flex flex-col items-center">
         @svg('gmdi-whatsapp','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 2154315605
+          (+62) <br> 858-8029-2186
         </p>
     </div>
     <div class="flex flex-col items-center">
         @svg('gmdi-whatsapp','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 2154315605
+          (+62) <br> 877-2178-6251
         </p>
     </div>
     </div>
