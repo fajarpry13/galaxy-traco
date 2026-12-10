@@ -29,7 +29,7 @@
         <div class="flex flex-row py-4">
             @svg('heroicon-o-phone','size-8')
             <div class="pl-4">
-              (+62) 212-168-6688
+              (+62) 21 - 2168 - 6688
             </div>
         </div>
         <div class="flex flex-row py-4">
@@ -107,25 +107,25 @@
     <div class="flex flex-col items-center">
         @svg('heroicon-s-phone','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 212-168-6688
+          (+62) <br> 21 - 2168 - 6688
         </p>
     </div>
     <div class="flex flex-col items-center">
         @svg('gmdi-whatsapp','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 857-1757-7543
+          (+62) <br> 857 - 1757 - 7543
         </p>
     </div>
     <div class="flex flex-col items-center">
         @svg('gmdi-whatsapp','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 858-8029-2186
+          (+62) <br> 858 - 8029 - 2186
         </p>
     </div>
     <div class="flex flex-col items-center">
         @svg('gmdi-whatsapp','size-10')
         <p class="mt-4 font-bold text-black text-lg md:text-2xl text-center">
-          (+62) <br> 877-2178-6251
+          (+62) <br> 877 - 2178 - 6251
         </p>
     </div>
     </div>
