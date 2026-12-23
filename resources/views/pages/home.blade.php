@@ -59,16 +59,6 @@
     </div>
 </section>
 
-@php
-    $video = \App\Models\VideoProfile::latest()->first();
-
-    preg_match('~(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/)([\w-]{11})~', $video?->url_video ?? '', $match);
-    $videoId = $match[1] ?? null;
-    
-
-   $videoFile = filled($video?->video_file) ? 'storage/' . $video->video_file : null;
-@endphp
-
 <section class="py-12 md:pb-20">
     <div class="mx-auto px-4 container">
         <div x-data="{ playing: false }" @click="playing = true"
@@ -599,11 +589,12 @@ $reviews = ($testimonials ?? collect())->isNotEmpty()
                                               "{{ $review->description }}"
                                           </p>
 
-
-                                      <div class="flex justify-center items-center gap-2">
-                                            <div class="bg-green-700 w-8 h-1"></div>
-                                              <p class="font-bold text-green-900">{{$review->name}} <span class="font-bold text-black">{{$review->job_title}}</span></p>
-                                        </div>
+                                    @if (filled($review->name))
+                                    <div class="flex justify-center items-center gap-2">
+                                          <div class="bg-green-700 w-8 h-1"></div>
+                                            <p class="font-bold text-green-900">{{$review->name}} <span class="font-bold text-black">{{$review->job_title}}</span></p>
+                                      </div>
+                                    @endif
 
                                       </div>
                                   </div>

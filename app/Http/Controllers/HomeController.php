@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Contents\SEO;
+use App\Models\VideoProfile;
 use Illuminate\Support\Str;
 
 class HomeController extends Controller
@@ -47,6 +48,13 @@ class HomeController extends Controller
 
         $workflow = \App\Models\Workflow::first() ?? new \App\Models\Workflow();
 
-        return view('pages.home', compact('articles', 'hero', 'seoContent','testimonials','services','whyUs','workflow'));
+        $video = VideoProfile::latest()->first();
+
+    preg_match('~(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/)([\w-]{11})~', $video?->url_video ?? '', $match);
+    $videoId = $match[1] ?? null;
+
+    $videoFile = filled($video?->video_file) ? 'storage/' . $video->video_file : null;
+
+        return view('pages.home', compact('articles', 'hero', 'seoContent','testimonials','services','whyUs','workflow','video','videoId','videoFile'));
     }
 }
