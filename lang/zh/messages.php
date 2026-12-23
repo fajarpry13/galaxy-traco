@@ -78,6 +78,7 @@ return [
         'free_consultation' => '免费咨询',
         'and_hassle' => '及省心便捷的运输解决方案。',
         'submit' => '提交',
+        'contact_success' => '感谢您联系我们！我们将尽快与您取得联系。',
 
 
 

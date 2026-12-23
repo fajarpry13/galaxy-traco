@@ -4,13 +4,13 @@
             <div>
                 <button 
                     wire:click="changeMonth('{{ $month }}')"
-                    class="text-left font-bold transition text-xl w-full text-black mb-3 hover:opacity-80"
+                    class="text-left font-bold cursor-pointer transition text-xl w-full text-black mb-3 hover:opacity-80"
                     x-data="{ shown: false }"
                     :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
                     x-intersect:enter.half="shown = true"
                     x-intersect:leave.half="shown = false"
                 >
-                    {{ $month }}
+                    {{ \Carbon\Carbon::parse($month)->locale($locale)->translatedFormat('F Y') }}
                 </button>
 
                 @if($selectedMonth === $month)
@@ -23,10 +23,10 @@
                                 :class="shown ? 'opacity-100 duration-200 delay-400' : 'opacity-0 duration-200 delay-400'"
                                 x-intersect:enter.half="shown = true"
                                 x-intersect:leave.half="shown = false"
-                                wire:key="article-{{ $article['slug'] }}"
+                                wire:key="article-{{ $article->id }}"
                                 class="block text-left font-bold text-sm transition cursor-pointer leading-snug w-full {{ $selectedArticleSlug === $article['slug'] ? 'text-green-700' : 'text-gray-700 hover:text-black' }}"
                             >
-                                {{ $article['title'][$locale] ?? $article['title']['en'] }}
+                                {{ $article->getTranslation('title', $locale) }}
                             </a>
                         @empty
                             <p class="text-xs text-gray-500 italic">No articles found in this month.</p>

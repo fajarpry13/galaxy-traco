@@ -48,38 +48,46 @@
       </div>
     </div>
     <div class="order-1 md:order-2 col-span-9 bg-white px-12 py-6">
-      <form action="" class="flex flex-col h-full">
+      <form action="{{route('contact.store')}}" method="POST" class="flex flex-col h-full">
+        @csrf
         <h1 class="mb-4 font-bold text-dark text-primary text-xl md:text-2xl 2xl:text-3xl">
            {{__('messages.contact_us')}}
         </h1>
+          @if (session('success'))
+    <div class="mb-4 rounded bg-green-100 px-4 py-3 text-green-800">{{ session('success') }}</div>
+  @endif
+
+  @if ($errors->any())
+    <div class="mb-4 rounded bg-red-100 px-4 py-3 text-red-800">{{ $errors->first() }}</div>
+  @endif
 
          <div class="mb-4">
                     <label for="name" class="block mb-2 text-dark">{{__('messages.name')}}</label>
-                    <input type="text" name="name" id="name" class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
+                    <input type="text" name="name" id="name" required class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
                 </div>
 
                 <!-- Email -->
                 <div class="mb-4">
                     <label for="email" class="block mb-2 text-dark">{{__('messages.email')}}</label>
-                    <input type="email" name="email" id="email" class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
+                    <input type="email" name="email" id="email" required class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
                 </div>
 
                 <!-- Phone -->
                 <div class="mb-4">
                     <label for="phone" class="block mb-2 text-dark">{{__('messages.telephone')}}</label>
-                    <input type="text" name="phone" id="phone" class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
+                    <input type="text" name="phone" id="phone" required class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
                 </div>
 
                 {{-- Office --}}
                 <div class="mb-4">
                     <label for="office" class="block mb-2 text-dark">{{__('messages.company')}}</label>
-                    <input type="text" name="office" id="office" class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
+                    <input type="text" name="office" id="office" required class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required>
                 </div>
 
                 <!-- Pesan -->
                 <div class="flex flex-col flex-1 mb-4">
                     <label for="message" class="block mb-2 text-dark">{{__('messages.message')}}</label>
-                    <textarea name="message" id="message" rows="5" class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required></textarea>
+                    <textarea name="message" id="message" rows="5" required class="px-3 py-2 border rounded focus:outline-none focus:ring w-full" required></textarea>
                 </div>
                 <button type="submit"
                 class="place-self-end grid bg-[#bf021d] bg-dark hover:bg-red-900 px-6 py-2 rounded-lg text-white uppercase transition duration-300 cursor-pointer">

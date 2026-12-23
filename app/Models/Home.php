@@ -11,8 +11,5 @@ class Home extends Model
         'image_background',
     ];
 
-    protected $casts = [
-        'video_background' => 'array',
-        'image_background' => 'array',
-    ];
+
 }

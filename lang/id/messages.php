@@ -82,6 +82,7 @@ return [
         'free_consultation' => 'Konsultasi Gratis',
         'and_hassle' => 'dan solusi pengiriman tanpa repot.',
         'submit' => 'Kirim',
+        'contact_success' => 'Terima kasih telah menghubungi kami! Kami akan segera menghubungi Anda kembali.',
 
 
 

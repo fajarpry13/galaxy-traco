@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Articles\Tables;
 
+use App\ArticleStatus;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -24,12 +25,24 @@ class ArticlesTable
     TextColumn::make('title_zh')
         ->label('Title (ZH)')
         ->getStateUsing(fn ($record) => $record->getTranslation('title', 'zh', false)),
-                TextColumn::make('description')
-                    ->searchable(),
                 ImageColumn::make('image'),
                 TextColumn::make('status')
                     ->badge()
-                    ->searchable(),
+    ->state(fn ($record, $livewire) => ArticleStatus::tryFrom(
+        $record->getTranslation('status', $livewire->activeLocale, false) ?? ''
+    )),
+                    TextColumn::make('slug_en')
+    ->label('Slug (EN)')
+    ->getStateUsing(fn ($record) => $record->getTranslation('slug', 'en', false))
+    ->copyable(),
+TextColumn::make('slug_id')
+    ->label('Slug (ID)')
+    ->getStateUsing(fn ($record) => $record->getTranslation('slug', 'id', false))
+    ->toggleable(isToggledHiddenByDefault: true),
+TextColumn::make('slug_zh')
+    ->label('Slug (ZH)')
+    ->getStateUsing(fn ($record) => $record->getTranslation('slug', 'zh', false))
+    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

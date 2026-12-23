@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Testimonials\Schemas;
 
+use Dom\Text;
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
@@ -13,7 +14,10 @@ class TestimonialForm
             ->components([
                TextInput::make('name')
                ->required(),
+               TextInput::make('job_title')
+               ->placeholder('e.g. CEO, Founder, etc.'),
                 TextInput::make('description')
+                ->placeholder('e.g. This is a testimonial from a satisfied customer.')
                 ->required(),
                   TextInput::make('rating')
                   ->numeric()

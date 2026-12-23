@@ -12,7 +12,8 @@ class Testimonial extends Model
     protected $fillable = [
         'name',
         'description',
-        'rating'
+        'rating',
+        'job_title'
     ];
 
 }

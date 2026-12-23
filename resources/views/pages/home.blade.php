@@ -59,9 +59,20 @@
     </div>
 </section>
 
+@php
+    $video = \App\Models\VideoProfile::latest()->first();
+
+    preg_match('~(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/)([\w-]{11})~', $video?->url_video ?? '', $match);
+    $videoId = $match[1] ?? null;
+    
+
+   $videoFile = filled($video?->video_file) ? 'storage/' . $video->video_file : null;
+@endphp
+
 <section class="py-12 md:pb-20">
     <div class="mx-auto px-4 container">
-        <div class="group relative shadow-2xl mx-auto rounded-2xl max-w-5xl overflow-hidden">
+        <div x-data="{ playing: false }" @click="playing = true"
+             class="group relative shadow-2xl mx-auto rounded-2xl max-w-5xl overflow-hidden">
 
             <div class="relative aspect-video overflow-hidden cursor-pointer">
                 <img src="{{ asset('assets/images/vid-thumbs.jpg') }}"
@@ -88,11 +99,28 @@
 
                 {{-- Play Button --}}
                 <div class="absolute inset-0 flex justify-center items-center">
-                    <button class="rounded-full transition cursor-pointer">
+                    <button type="button" class="rounded-full transition cursor-pointer">
                         <img src="{{ asset('assets/icons/play-button.png') }}"
                             class="size-18 md:size-36" alt="Play Button">
                     </button>
                 </div>
+
+                <template x-if="playing">
+                    <div class="absolute inset-0 z-10 bg-black" @click.stop>
+                        @if ($videoId)
+                            <iframe class="w-full h-full"
+                                src="https://www.youtube.com/embed/{{ $videoId }}?autoplay=1&rel=0"
+                                title="Galaxy Traco Video Profile"
+                                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                ></iframe>
+                      @elseif ($videoFile)
+                            <video class="w-full h-full object-contain"
+                                src="{{ asset($videoFile) }}"
+                                controls autoplay playsinline></video>
+                        @endif
+                    </div>
+                </template>
             </div>
 
         </div>
@@ -156,138 +184,38 @@
     </div>
     <div class="mx-auto md:mb-16 px-4 container">
         <div class="gap-8 grid md:grid-cols-3">
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false"
-                :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
-                class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
-                <div :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
-                    class="relative h-64">
-                    <img src="{{ asset('assets/images/sea-freight.png') }}"
-                        class="w-full h-full object-cover" alt="Sea Freight">
-                    <div class="absolute inset-0 flex justify-center items-center bg-black/20">
-                        <img src="{{ asset('assets/icons/sea-freight.png') }}"
-                            class="w-20 h-20" />
-                    </div>
-                </div>
-                <div :class="shown ? 'opacity-100 duration-200 delay-400' : 'opacity-0 duration-200 delay-400'"
-                    class="p-8 text-center">
-                    <h3 class="mb-4 font-bold text-green-800 text-2xl">
-                        {{ __('messages.sea_freight') }}</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ __('messages.desc_sf') }}
-                    </p>
-                </div>
-            </div>
+            @foreach ($services as $service)
+    @php
+        $step = $loop->index % 3;          
+        $imageDelay = 200 + $step * 50;    
+        $textDelay  = 400 + $step * 50;     
 
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false"
-                :class="shown ? 'opacity-100 duration-200 delay-250' : 'opacity-0 duration-200 delay-250'"
-                class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
-                <div :class="shown ? 'opacity-100 duration-200 delay-250' : 'opacity-0 duration-200 delay-250'"
-                    class="relative h-64">
-                    <img src="{{ asset('assets/images/air-freight.png') }}"
-                        class="w-full h-full object-cover" alt="Air Freight">
-                    <div class="absolute inset-0 flex justify-center items-center bg-black/20">
-                        <img src="{{ asset('assets/icons/air-freight.png') }}"
-                            class="w-20 h-20" />
-                    </div>
-                </div>
-                <div :class="shown ? 'opacity-100 duration-200 delay-450' : 'opacity-0 duration-200 delay-450'"
-                    class="p-8 text-center">
-                    <h3 class="mb-4 font-bold text-primary text-2xl">{{ __('messages.air_freight') }}
-                    </h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ __('messages.desc_af') }}
-                    </p>
-                </div>
-            </div>
+        $image = $service->image_url ?? asset($staticImages[$loop->index][0] ?? 'assets/images/placeholder.svg');
+        $icon  = $service->image_icon_url ?? asset($staticImages[$loop->index][1] ?? 'assets/images/placeholder.svg');
+    @endphp
 
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false"
-                :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
-                class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
-                <div :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
-                    class="relative h-64">
-                    <img src="{{ asset('assets/images/import-custom-clearance.png') }}"
-                        class="w-full h-full object-cover" alt="Custom Clearance">
-                    <div class="absolute inset-0 flex justify-center items-center bg-black/20">
-                        <img src="{{ asset('assets/icons/import.png') }}" class="w-20 h-20" />
-                    </div>
-                </div>
-                <div :class="shown ? 'opacity-100 duration-200 delay-500' : 'opacity-0 duration-200 delay-500'"
-                    class="p-8 text-center">
-                    <h3 class="mb-4 font-bold text-primary text-2xl">
-                        {{ __('messages.import_custom_clearance') }}</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ __('messages.desc_icc') }}
-                    </p>
-                </div>
-            </div>
+    <div x-data="{ shown: false }" x-intersect:enter.threshold.50="shown = true"
+        x-intersect:leave.threshold.50="shown = false"
+        :class="shown ? 'opacity-100' : 'opacity-0'"
+        class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
 
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false"
-                :class="shown ? 'opacity-100 duration-300 delay-300' : 'opacity-0 duration-300 delay-300'"
-                class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
-                <div :class="shown ? 'opacity-100 duration-300 delay-300' : 'opacity-0 duration-300 delay-300'"
-                    class="relative h-64">
-                    <img src="{{ asset('assets/images/door-to-door.png') }}"
-                        class="w-full h-full object-cover" alt="Door to Door Service">
-                    <div class="absolute inset-0 flex justify-center items-center bg-black/20">
-                        <img src="{{ asset('assets/icons/car.png') }}" class="w-26 h-20" />
-                    </div>
-                </div>
-                <div :class="shown ? 'opacity-100 duration-300 delay-500' : 'opacity-0 duration-250 delay-500'"
-                    class="p-8 text-center">
-                    <h3 class="mb-4 font-bold text-primary text-2xl">{{ __('messages.dtd_service') }}
-                    </h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ __('messages.desc_dtd_service') }}
-                    </p>
-                </div>
+        <div :class="shown ? 'opacity-100' : 'opacity-0'"
+            style="transition-delay: {{ $imageDelay }}ms"
+            class="relative h-64 duration-300">
+            <img src="{{ $image }}" class="w-full h-full object-cover" alt="{{ $service->name }}">
+            <div class="absolute inset-0 flex justify-center items-center bg-black/20">
+                <img src="{{ $icon }}" class="w-20 h-20" alt="">
             </div>
+        </div>
 
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false"
-                :class="shown ? 'opacity-100 duration-300 delay-250' : 'opacity-0 duration-300 delay-250'"
-                class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
-                <div :class="shown ? 'opacity-100 duration-300 delay-250' : 'opacity-0 duration-300 delay-250'"
-                    class="relative h-64">
-                    <img src="{{ asset('assets/images/warehouse.png') }}"
-                        class="w-full h-full object-cover" alt="Warehouse">
-                    <div class="absolute inset-0 flex justify-center items-center bg-black/20">
-                        <img src="{{ asset('assets/icons/warehouse.png') }}" class="w-20 h-20" />
-                    </div>
-                </div>
-                <div :class="shown ? 'opacity-100 duration-300 delay-450' : 'opacity-0 duration-300 delay-450'"
-                    class="p-8 text-center">
-                    <h3 class="mb-4 font-bold text-primary text-2xl">{{ __('messages.warehouse') }}
-                    </h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ __('messages.desc_warehouse') }}
-                    </p>
-                </div>
-            </div>
-
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false"
-                :class="shown ? 'opacity-100 duration-300 delay-200' : 'opacity-0 duration-300 delay-200'"
-                class="bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] rounded-2xl overflow-hidden transition-transform hover:-translate-y-2 duration-300">
-                <div :class="shown ? 'opacity-100 duration-300 delay-200' : 'opacity-0 duration-300 delay-200'"
-                    class="relative h-64">
-                    <img src="{{ asset('assets/images/lcl-fcl.png') }}"
-                        class="w-full h-full object-cover" alt="LCL / FCL">
-                    <div class="absolute inset-0 flex justify-center items-center bg-black/20">
-                        <img src="{{ asset('assets/icons/lcl-fcl.png') }}" class="w-20 h-20" />
-                    </div>
-                </div>
-                <div :class="shown ? 'opacity-100 duration-300 delay-500' : 'opacity-0 duration-300 delay-500'"
-                    class="p-8 text-center">
-                    <h3 class="mb-4 font-bold text-primary text-2xl">{{ __('messages.lcl-fcl') }}</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        {{ __('messages.desc_lcl-fcl') }}
-                    </p>
-                </div>
-            </div>
+        <div :class="shown ? 'opacity-100' : 'opacity-0'"
+            style="transition-delay: {{ $textDelay }}ms"
+            class="p-8 text-center duration-300">
+            <h3 class="mb-4 font-bold text-primary text-2xl">{{ $service->name }}</h3>
+            <p class="text-gray-600 leading-relaxed">{{ $service->description }}</p>
+        </div>
+    </div>
+@endforeach
         </div>
     </div>
 </section>
@@ -308,72 +236,30 @@
         </div>
 
         <div class="gap-12 grid grid-cols-1 md:grid-cols-4">
+    @foreach ($whyUs as $item)
+        @php $step = $loop->index * 50; @endphp
 
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false" class="flex flex-col items-center">
-                <div>
-                    <img src="{{ asset('assets/icons/icon4.png') }}"
-                        :class="shown ? 'opacity-100 duration-200 delay-100' : 'opacity-0 duration-200 delay-100'"
-                        class="w-24 h-24" alt="Confidentiality">
-                </div>
-                <h3 :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
-                    class="mb-3 font-bold text-xl uppercase tracking-wider">
-                    {{ __('messages.confident') }}</h3>
-                <p :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
-                    class="font-medium text-sm leading-relaxed">
-                    {{ __('messages.desc_confident') }}
-                </p>
+        <div x-data="{ shown: false }" x-intersect:enter.threshold.50="shown = true"
+            x-intersect:leave.threshold.50="shown = false" class="flex flex-col items-center">
+            <div>
+                <img src="{{ Storage::url($item->image) }}" alt="{{ $item->title }}"
+                    :class="shown ? 'opacity-100' : 'opacity-0'"
+                    class="w-24 h-24 transition-opacity duration-200"
+                    style="transition-delay: {{ 100 + $step }}ms">
             </div>
-
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false" class="flex flex-col items-center">
-                <div>
-                    <img src="{{ asset('assets/icons/icon5.png') }}"
-                        :class="shown ? 'opacity-100 duration-200 delay-100' : 'opacity-0 duration-200 delay-100'"
-                        class="w-24 h-24" alt="Partnership">
-                </div>
-                <h3 :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
-                    class="mb-3 font-bold text-xl text-center uppercase tracking-wider">
-                    {{ __('messages.partnership') }}</h3>
-                <p :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
-                    class="font-medium text-sm leading-relaxed">
-                    {{ __('messages.desc_partnership') }}
-                </p>
-            </div>
-
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false" class="flex flex-col items-center">
-                <div>
-                    <img src="{{ asset('assets/icons/icon6.png') }}"
-                        :class="shown ? 'opacity-100 duration-200 delay-100' : 'opacity-0 duration-200 delay-100'"
-                        class="w-24 h-24" alt="Continuous Improvement">
-                </div>
-                <h3 :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
-                    class="mb-3 font-bold text-xl uppercase tracking-wider">
-                    {{ __('messages.improvement') }}</h3>
-                <p :class="shown ? 'opacity-100 duration-200 delay-300' : 'opacity-0 duration-200 delay-300'"
-                    class="font-medium text-sm leading-relaxed">
-                    {{ __('messages.desc_improvement') }}
-                </p>
-            </div>
-
-            <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"
-                x-intersect:leave.threshold.50="shown = false" class="flex flex-col items-center">
-                <div>
-                    <img src="{{ asset('assets/icons/icon7.png') }}"
-                        :class="shown ? 'opacity-100 duration-200 delay-100' : 'opacity-0 duration-200 delay-100'"
-                        class="w-24 h-24" alt="Responsibility">
-                </div>
-                <h3 :class="shown ? 'opacity-100 duration-200 delay-200' : 'opacity-0 duration-200 delay-200'"
-                    class="mb-3 font-bold text-xl uppercase tracking-wider">
-                    {{ __('messages.respons') }}</h3>
-                <p :class="shown ? 'opacity-100 duration-100 delay-300' : 'opacity-0 duration-100 delay-300'"
-                    class="font-medium text-sm leading-relaxed">
-                    {{ __('messages.desc_respons') }}
-                </p>
-            </div>
-
+            <h3 :class="shown ? 'opacity-100' : 'opacity-0'"
+                class="mb-3 font-bold text-xl text-center uppercase tracking-wider transition-opacity duration-200"
+                style="transition-delay: {{ 200 + $step }}ms">
+                {{ $item->title }}
+            </h3>
+            <p :class="shown ? 'opacity-100' : 'opacity-0'"
+                class="font-medium text-sm leading-relaxed transition-opacity duration-200"
+                style="transition-delay: {{ 300 + $step }}ms">
+                {{ $item->description }}
+            </p>
         </div>
+    @endforeach
+</div>
     </div>
 </section>
 
@@ -399,7 +285,7 @@
             </div>
         </div>
 
-        <a href="#"
+        <a href="{{route('contact')}}"
             class="inline-block bg-green-700 hover:bg-green-800 mb-16 px-10 py-3 rounded-lg font-bold text-white transition duration-300">
             {{ __('messages.request_demo') }}
         </a>
@@ -418,7 +304,7 @@
                     {{ __('messages.our_workflow') }}
                 </h2>
             </x-section-title>
-            <img src="{{ asset('assets/images/' . app()->getLocale() . '/workflow.png') }}" alt="Container-Workflow"
+            <img src="{{ $workflow->imageUrl() }}" alt="Container-Workflow"
                 class="w-full h-full object-cover">
 
         </div>
@@ -678,7 +564,11 @@
                 // ],
             ];
 
-            $reviews = $testimonialsByLocale[$currentLocale] ?? $testimonialsByLocale['en'];
+            $staticReviews = $testimonialsByLocale[$currentLocale] ?? $testimonialsByLocale['en'];
+
+$reviews = ($testimonials ?? collect())->isNotEmpty()
+    ? $testimonials
+    : $staticReviews;
         @endphp
 
         <div class="relative mx-auto max-w-280">
@@ -693,9 +583,16 @@
                                       <div class="flex flex-col justify-center items-center space-y-10">
 
                                           {{-- Stars --}}
-                                         <div class="flex justify-center gap-1">
+                                         {{-- <div class="flex justify-center gap-1">
                                               <img src="{{ asset('assets/icons/star.png') }}" class="w-auto h-6 object-contain" alt="Star Rating">
-                                          </div>
+                                          </div> --}}
+                                        <div class="flex space-x-2">
+                                            @for ($i = 0; $i < $review->rating; $i++)
+                                                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="w-8 h-8 text-yellow-400">
+                                                      <path d="M12 .587l3.668 7.568L24 9.423l-6 5.847L19.335 24 12 20.201 4.665 24 6 15.27 0 9.423l8.332-1.268z"/>
+                                                  </svg>
+                                              @endfor
+                                        </div>
 
                                           {{-- Description --}}
                                           <p class="mb-8 font-semibold text-base md:text-xl italic leading-relaxed">
@@ -705,7 +602,7 @@
 
                                       <div class="flex justify-center items-center gap-2">
                                             <div class="bg-green-700 w-8 h-1"></div>
-                                              <p class="font-bold text-green-900">{{$review->title}} <span class="font-bold text-black">{{$review->last_title}}</span></p>
+                                              <p class="font-bold text-green-900">{{$review->name}} <span class="font-bold text-black">{{$review->job_title}}</span></p>
                                         </div>
 
                                       </div>

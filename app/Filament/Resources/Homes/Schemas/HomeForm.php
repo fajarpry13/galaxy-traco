@@ -16,7 +16,6 @@ class HomeForm
                     ->schema([
                         FileUpload::make('video_background')
                             ->label('Video Background')
-                            ->multiple()
                             ->disk('public')
                             ->helperText('Upload a video file for the background.'),
                         FileUpload::make('image_background')
