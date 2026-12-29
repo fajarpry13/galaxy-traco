@@ -58,7 +58,7 @@
         </div>
     </div>
 </section>
-
+@if (config('app.show_video'))
 <section class="py-12 md:pb-20">
     <div class="mx-auto px-4 container">
         <div x-data="{ playing: false }" @click="playing = true"
@@ -116,6 +116,7 @@
         </div>
     </div>
 </section>
+@endif
 
 <section class="z-20 relative w-full">
     <div x-data="{shown: false}" x-intersect:enter.threshold.50="shown = true"

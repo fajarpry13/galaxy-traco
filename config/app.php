@@ -14,6 +14,7 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'show_video' => env('SHOW_VIDEO', true),
 
     /*
     |--------------------------------------------------------------------------
